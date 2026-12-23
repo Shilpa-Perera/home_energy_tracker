@@ -6,6 +6,8 @@ import com.edl.device_service.exception.DeviceNotFoundException;
 import com.edl.device_service.repository.DeviceRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class DeviceService {
 
@@ -50,6 +52,12 @@ public class DeviceService {
             throw new IllegalArgumentException("Device not found with id " + id);
         }
         deviceRepository.deleteById(id);
+    }
+    public List<DeviceDto> getAllDevicesByUserId(Long userId) {
+        List<Device> devices = deviceRepository.findAllByUserId(userId);
+        return devices.stream()
+                .map(this::mapToDto)
+                .toList();
     }
 
     private DeviceDto mapToDto(Device device) {

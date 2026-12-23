@@ -30,4 +30,6 @@ public class DeviceClient {
                 .body(DeviceDto[].class);
         return devices == null ? List.of() : List.of(devices);
     }
+
+
 }

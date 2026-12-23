@@ -9,5 +9,6 @@ public record DeviceDto(Long id,
                         String type,
                         String location,
                         Long userId,
-                        Double energyConsumed) {
+                        Double energyConsumed
+                        ) {
 }
